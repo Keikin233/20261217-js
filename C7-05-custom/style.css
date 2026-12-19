@@ -1,0 +1,86 @@
+@charset "utf-8";
+
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #fff;
+    color: #111;
+    text-align: center;
+}
+
+main {
+    height: 200vh; /* スクロールできる長さ */
+}
+
+/* 目全体を画面の中央に固定。背景の白が白目になる */
+#parallax {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(140vw, 115vh, 960px);
+    background: #fff;
+    overflow: hidden;
+}
+
+/* 2枚とも同じサイズのキャンバスなので、同じ幅で重ねる */
+#parallax img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* 下の画像。JavaScript で上下に動かす */
+.iris {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* 上の画像。透明な部分だけ、下の黒目と白い背景が見える */
+.frame {
+    position: relative;
+    z-index: 1;
+}
+
+/* タイトルとスクロールの案内 */
+header, main p {
+    position: fixed;
+    z-index: 2;
+    width: 100%;
+}
+
+header {
+    top: 8%;
+}
+
+h1 {
+    letter-spacing: .35em;
+    text-indent: .35em;
+}
+
+main p {
+    bottom: 8%;
+    font: 500 14px "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
+    letter-spacing: .16em;
+}
+
+main p::before {
+    content: "↕";
+    margin-right: .6em;
+    font: 22px Georgia, serif;
+    vertical-align: -.06em;
+}
+
+@media (max-aspect-ratio: 3/4) {
+    header { top: 16%; }
+    main p { bottom: 16%; }
+}
+
+@media (max-height: 440px) {
+    header { top: 4%; }
+    main p { bottom: 4%; }
+}
